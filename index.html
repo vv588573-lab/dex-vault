@@ -4,280 +4,216 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b11">
-<meta name="description" content="Firebase Guard Premium — snapshot monitor and restore dashboard for Firebase Realtime Databases. Local-first, browser based.">
-<title>Firebase Guard — Premium by shadow_developer</title>
+<title>Firebase Guard — by shadow_developer</title>
 <style>
-:root{--bg:#080b11;--panel:#101620;--panel2:#0c121b;--line:#242d3b;--muted:#8996a9;--text:#edf2fb;--lime:#c8ff5a;--red:#ff8d8d;--cyan:#73ddff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:inherit;text-decoration:none}
-header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:18px}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:var(--lime);color:#14200a;font-size:22px;box-shadow:0 0 26px #c8ff5a33}
-.brand-name{font-weight:850;letter-spacing:.6px;font-size:15px}.brand-name small{display:block;color:var(--muted);font-size:9px;letter-spacing:2.6px;font-weight:500}
-.nav{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:12px}.nav a:hover{color:var(--lime)}.nav a.active{color:var(--text)}
-.version{border:1px solid #3d4b2a;color:var(--lime);border-radius:6px;padding:5px 9px;font:10px var(--mono)}
-main{max-width:1320px;margin:auto;padding:42px 36px 0}
-.hero{display:flex;justify-content:space-between;gap:30px;align-items:center;margin-bottom:30px}
-.eyebrow{font:10px var(--mono);letter-spacing:2px;color:var(--lime);display:flex;align-items:center;gap:9px}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px #c8ff5a88;display:inline-block}
-h1{font-size:clamp(32px,4vw,54px);line-height:1.1;letter-spacing:-2px;margin:14px 0 10px;overflow-wrap:anywhere}h1 span{color:var(--lime)}
-.intro{color:var(--muted);max-width:640px;font-size:13px;line-height:1.8}
-.traits{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font:10px var(--mono);color:#b8c5d6}.traits span:before{content:'✓';color:var(--lime);margin-right:7px}
-.hero-art{width:170px;height:150px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse,#c8ff5a18,transparent 70%)}
-.hero-art svg{width:96px;color:var(--lime);filter:drop-shadow(0 0 18px #c8ff5a44)}
-.layout{display:grid;grid-template-columns:238px 1fr;gap:20px;align-items:start}
-.sidebar{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:12px;position:sticky;top:16px}
-.side-title{font:9px var(--mono);letter-spacing:2px;color:var(--muted);padding:6px 9px 11px}
-.menu{display:flex;flex-direction:column;gap:4px}
-.menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;color:#aebacb;padding:10px 11px;border-radius:7px;font-size:12px}
-.menu button:hover{background:#18212e;color:var(--text)}.menu button.active{background:var(--lime);color:#16200d;font-weight:700}
-.menu button small{margin-left:auto;font:9px var(--mono);opacity:.65}
-.content{border:1px solid var(--line);background:var(--panel);border-radius:13px;min-height:520px;overflow:hidden}
-.view{display:none;padding:24px}.view.active{display:block}
-.view-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
-.view-head h2{font-size:17px;margin:0}.view-head p{margin:4px 0 0;color:var(--muted);font-size:11px}
-.badge{border:1px solid var(--line);border-radius:20px;padding:5px 11px;font:10px var(--mono);color:var(--lime)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
-.card{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:16px}
-.card span{font:9px var(--mono);letter-spacing:1px;color:var(--muted)}.card strong{display:block;font-size:24px;margin-top:7px;letter-spacing:-.5px}.card strong.ok{color:var(--lime)}.card strong.bad{color:var(--red)}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.field label{display:block;font-size:10px;font-weight:700;letter-spacing:.6px;margin-bottom:7px}
-.field input,.field select,.field textarea{width:100%;background:var(--panel2);border:1px solid #334052;color:var(--text);border-radius:7px;padding:11px 12px;font-size:12px;outline:none}
-.field input:focus,.field select:focus{border-color:var(--lime)}
-.hint{font-size:10px;color:var(--muted);margin-top:7px}
-.btn{border:1px solid var(--lime);background:var(--lime);color:#17210c;border-radius:7px;padding:11px 17px;font-size:12px;font-weight:750}
-.btn:hover{background:#ddff9c}.btn.ghost{border-color:#374456;background:transparent;color:#c3cede}.btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
-.btn.danger{border-color:#5d3535;background:transparent;color:#ff9e9e}.btn.danger:hover{border-color:var(--red)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.result{border:1px solid var(--line);border-radius:9px;padding:14px;background:var(--panel2);font:11px var(--mono);color:#b9c6d8;margin-top:16px;min-height:44px;overflow-wrap:anywhere}
-.result.ok{color:var(--lime);border-color:#3d5a2b}.result.err{color:var(--red);border-color:#5a3333}
-table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font:9px var(--mono);letter-spacing:1px;color:var(--muted);text-transform:uppercase}td .mono{font-family:var(--mono);color:#a7b6c9;overflow-wrap:anywhere}
-.pill{display:inline-block;border-radius:20px;padding:3px 9px;font:9px var(--mono)}.pill.g{background:#c8ff5a1a;color:var(--lime)}.pill.r{background:#ff8d8d1a;color:var(--red)}.pill.y{background:#73ddff1a;color:var(--cyan)}
-.row-btns{display:flex;gap:6px}.mini{border:1px solid #364254;background:transparent;color:#b9c6d8;border-radius:5px;padding:5px 8px;font-size:10px}.mini:hover{border-color:var(--lime);color:var(--lime)}
-.logs{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
-.log{display:flex;gap:12px;padding:10px 13px;border-bottom:1px solid #1b2431;font:11px var(--mono);color:#b9c6d8;overflow-wrap:anywhere}
-.log time{color:#5d6b7f;flex-shrink:0}.log.warn{color:var(--cyan)}.log.error{color:var(--red)}.log.ok{color:var(--lime)}
-.help-box{border:1px solid var(--line);border-radius:9px;background:var(--panel2);padding:16px;font-size:12px;line-height:1.9}
-.help-box code{font:11px var(--mono);color:var(--lime);background:#0a0f16;padding:2px 6px;border-radius:4px}
-.help-box h3{font-size:12px;margin:16px 0 6px;color:var(--text)}
-.notice{font-size:10px;color:var(--muted);line-height:1.8;margin-top:16px;border-left:2px solid #3d4b2a;padding-left:12px}
-.warnbar{background:#2a1b12;border:1px solid #6b4727;color:#ffcf9a;border-radius:8px;padding:10px 13px;font-size:11px;margin-bottom:18px}
-footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 28px;display:flex;justify-content:space-between;color:#637186;font:9px var(--mono);gap:16px}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#162012;border:1px solid var(--lime);color:var(--lime);border-radius:8px;padding:12px 18px;font-size:12px;z-index:20;max-width:90vw;text-align:center}
-.toast.error{border-color:var(--red);color:var(--red);background:#201414}.hidden{display:none!important}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.hero-art{display:none}}
-@media(max-width:800px){header{padding:0 18px;height:72px}.nav a{display:none}main{padding:26px 16px 0}.layout{grid-template-columns:1fr}.sidebar{position:static}.menu{flex-direction:row;overflow:auto;padding-bottom:4px}.menu button{white-space:nowrap;width:auto}.menu button small{display:none}.view{padding:17px}.form-grid{grid-template-columns:1fr}.hero h1{letter-spacing:-1.2px}}
-@media(max-width:520px){.cards{grid-template-columns:1fr 1fr}.card strong{font-size:19px}.nav .version{display:none}footer{flex-direction:column}}
-
-/* READABILITY PASS */
-body{font-size:16px;line-height:1.6}
-header{height:92px}.brand-name{font-size:18px}.brand-name small{font-size:11px;letter-spacing:2px}.nav{font-size:14px;gap:26px}.version{font-size:12px;padding:6px 11px}
-main{padding-top:46px}.eyebrow{font-size:12px;letter-spacing:1.6px}h1{font-size:clamp(40px,5vw,68px);letter-spacing:-2.5px}.intro{font-size:15px}.traits{font-size:12px;gap:20px}
-.side-title{font-size:11px;padding:8px 10px 14px}.menu button{font-size:14px;padding:12px}.menu button small{font-size:10px}
-.view{padding:28px}.view-head h2{font-size:21px}.view-head p{font-size:13px}.badge{font-size:12px;padding:6px 12px}
-.cards{gap:14px}.card{padding:18px}.card span{font-size:11px}.card strong{font-size:30px}
-.field label{font-size:12px}.field input,.field select,.field textarea{font-size:14px;padding:12px 13px}.hint{font-size:12px}
-.btn{font-size:14px;padding:12px 19px}.btn.ghost{font-size:14px}.mini{font-size:12px;padding:7px 10px}
-.result{font-size:13px;padding:16px;min-height:52px}th{font-size:11px}td{font-size:13px;padding:13px 11px}
-.log{font-size:12px;padding:11px 14px}.notice{font-size:12px}.warnbar{font-size:13px}.help-box{font-size:14px}.help-box code{font-size:12px}
-footer{font-size:11px}.actions{gap:12px}
-@media(max-width:800px){header{height:78px}.brand-name{font-size:16px}.brand-name small{font-size:9px}h1{font-size:clamp(36px,9vw,52px)}.intro{font-size:14px}.view{padding:20px}.view-head h2{font-size:19px}.view-head p{font-size:12px}.menu button{font-size:13px;padding:11px}.card strong{font-size:24px}.field input,.field select{font-size:16px}.btn{font-size:15px}td{font-size:12px;padding:11px 9px}.log{font-size:11px}}
+:root{--bg:#080b11;--panel:#101620;--panel2:#0b1017;--line:#26303f;--muted:#98a5b8;--text:#eef3fa;--lime:#c9ff63;--red:#ff9898;--blue:#7fdcff;--font:16px}
+*{box-sizing:border-box;min-width:0}html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--font)/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}a{color:var(--lime)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 5%;border-bottom:1px solid var(--line);background:#0b0f16}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:40px;height:40px;border-radius:10px;background:var(--lime);color:#16200c;display:grid;place-items:center;font-size:21px;flex:none}
+.brand b{display:block;font-size:17px;line-height:1.2}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px}
+.top button{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:8px;padding:9px 13px;font-size:13px}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+.hero{padding:6px 2px 22px}.tag{font:11px var(--mono);letter-spacing:1.4px;color:var(--lime)}
+h1{font-size:clamp(32px,8vw,56px);line-height:1.08;margin:10px 0 8px;letter-spacing:-1.6px}h1 span{color:var(--lime)}
+.hero p{color:var(--muted);font-size:15px;max-width:620px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chips button{border:1px solid var(--line);background:var(--panel);color:#c6d1e0;border-radius:30px;padding:9px 14px;font-size:13px}
+.chips button:hover,.chips button.active{border-color:var(--lime);color:var(--lime)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h2{font-size:19px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.4px;margin:14px 0 6px}
+input,select{width:100%;background:var(--panel2);border:1px solid #354154;border-radius:8px;color:var(--text);padding:12px;font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--lime)}
+.hint{color:var(--muted);font-size:12px;margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.btn{border:1px solid var(--lime);background:var(--lime);color:#17220c;border-radius:8px;padding:12px 17px;font-size:14px;font-weight:700}
+.btn:hover{filter:brightness(1.1)}.btn.sec{border-color:#3b485c;background:transparent;color:var(--text)}.btn.sec:hover{border-color:var(--lime);color:var(--lime)}
+.btn.bad{border-color:#6b3b3b;background:transparent;color:var(--red)}
+.result{margin-top:15px;border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:13px;font:13px var(--mono);color:#c4d0df;overflow-wrap:anywhere;min-height:45px}
+.result.ok{color:var(--lime);border-color:#46612e}.result.err{color:var(--red);border-color:#633838}
+pre{margin:12px 0 0;background:#05080c;border:1px solid var(--line);border-radius:9px;padding:14px;color:var(--lime);font:13px/1.6 var(--mono);overflow-x:auto}
+.warn{background:#2a1d12;border:1px solid #6b4928;color:#ffd3a3;border-radius:9px;padding:12px;font-size:13px;margin-top:14px}
+.okbox{background:#14210f;border:1px solid #3d5a2b;color:#d6ff9e;border-radius:9px;padding:12px;font-size:13px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat span{font-size:11px;color:var(--muted);display:block}.stat b{font-size:22px;display:block;margin-top:4px}
+.stat b.good{color:var(--lime)}.stat b.bad{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font:10px var(--mono);letter-spacing:.6px;color:var(--muted)}
+.pill{border-radius:20px;padding:3px 9px;font:10px var(--mono)}.pill.g{background:#c9ff631c;color:var(--lime)}.pill.r{background:#ff98981c;color:var(--red)}.pill.y{background:#7fdcff1c;color:var(--blue)}
+.mini{border:1px solid #3b485c;background:transparent;color:#d0dae7;border-radius:6px;padding:6px 9px;font-size:12px}
+.mini:hover{border-color:var(--lime);color:var(--lime)}
+.logs{max-height:320px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:9px}
+.log{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid #1c2531;font:12px var(--mono);overflow-wrap:anywhere}
+.log time{color:#66758a;flex:none}.log.warn{color:var(--blue)}.log.error{color:var(--red)}.log.ok{color:var(--lime)}
+.help{font-size:14px;line-height:1.9}.help code{font:12px var(--mono);color:var(--lime);background:#05080c;padding:2px 5px;border-radius:4px}
+footer{text-align:center;color:#657387;font:11px var(--mono);padding:10px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#172312;border:1px solid var(--lime);color:var(--lime);padding:12px 18px;border-radius:9px;font-size:13px;z-index:9;max-width:90vw;text-align:center}
+.toast.err{border-color:var(--red);color:var(--red);background:#221414}.hidden{display:none!important}
+@media(max-width:600px){main{padding:22px 12px 50px}.card{padding:16px}.stats{grid-template-columns:1fr 1fr}.btn{width:100%}.row .btn{flex:1 1 100%}.stat b{font-size:19px}}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="#"><div class="logo">🛡</div><div class="brand-name">FIREBASE GUARD<small>PREMIUM MENU · shadow_developer</small></div></a>
-  <nav class="nav"><a href="#" class="active">Dashboard</a><a href="#help" data-go="help">Help</a><span class="version">v4.0 · WEB</span></nav>
-</header>
+<header class="top"><div class="brand"><div class="logo">🛡</div><div><b>Firebase Guard</b><small>by shadow_developer</small></div></div><button data-go="help">Help / Commands</button></header>
 <main>
-<section class="hero">
-  <div><div class="eyebrow"><span class="dot"></span> SNAPSHOT MONITOR · RESTORE BOT FEATURES</div>
-  <h1>FIREBASE <span>GUARD</span></h1>
-  <p class="intro">Same premium toolkit as the Telegram bot — now in your browser. Protect Firebase Realtime Databases with snapshots, automatic change detection and one-tap restore.</p>
-  <div class="traits"><span>Local-first data</span><span>4s watchdog</span><span>Device paths protected</span></div></div>
-  <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 72 84" fill="none"><path d="M36 3 66 15v24c0 21-30 39-30 39S6 60 6 39V15L36 3Z" fill="#c8ff5a20" stroke="currentColor" stroke-width="1.3"/><rect x="23" y="32" width="26" height="22" rx="4" fill="currentColor"/><path d="M29 32v-6a7 7 0 0 1 14 0v6" stroke="currentColor" stroke-width="3"/><circle cx="36" cy="43" r="2" fill="#1c2a10"/></svg></div>
+<div class="hero"><div class="tag">FIREBASE REALTIME DATABASE · SNAPSHOT GUARD</div><h1>FIREBASE <span>GUARD</span></h1><p>Simple dashboard: database add karein, snapshot banayein, badla hua data automatically wapas restore karein. Sab kuch isi page par.</p></div>
+<nav class="chips" id="chips">
+<button data-go="setup">1 · Access setup</button><button data-go="add">2 · Add database</button><button data-go="demo">3 · Demo</button><button data-go="list">Databases</button><button data-go="watch">Watchdog</button><button data-go="users">Users</button><button data-go="logs">Log</button><button data-go="settings">Settings</button><button data-go="help">Help</button>
+</nav>
+
+<section class="card" id="setup">
+<h2>1 · Pehle Firebase access ready karein</h2>
+<p class="sub">Agar <b>Permission denied (401)</b> aa raha hai to iska matalab Firebase rules ne read/write block kiya hai. Ye steps follow karein:</p>
+<div class="warn">Firebase Console → apna project → <b>Realtime Database</b> → <b>Rules</b> → niche wala code paste karein → <b>Publish</b>. Ye sirf testing/demo ke liye hai; production me auth rules use karein.</div>
+<pre id="rules">{
+  "rules": {
+    ".read": true,
+    ".write": true
+  }
+}</pre>
+<div class="row"><button class="btn" id="copyRules">Copy rules</button><button class="btn sec" id="openConsole">Console kholein</button></div>
+<p class="hint">Ya phir Add database me apna Firebase Auth ID token daalein — tab rules public karne ki zarurat nahi.</p>
 </section>
-<div class="layout">
-<aside class="sidebar"><div class="side-title">☰ PREMIUM MENU</div><div class="menu" id="menu">
-<button data-view="dashboard" class="active">🛡 Dashboard <small>01</small></button>
-<button data-view="add">➕ Add Database <small>02</small></button>
-<button data-view="update">🔄 Update Snapshot <small>03</small></button>
-<button data-view="remove">🗑 Remove Database <small>04</small></button>
-<button data-view="list">📋 Database List <small>05</small></button>
-<button data-view="status">🛡 Status <small>06</small></button>
-<button data-view="allow">👤 Allow User <small>07</small></button>
-<button data-view="deny">🚫 Deny User <small>08</small></button>
-<button data-view="users">👥 User List <small>09</small></button>
-<button data-view="logs">📄 Activity Log <small>10</small></button>
-<button data-view="settings">⚙️ Settings <small>11</small></button>
-<button data-view="help">❔ Help <small>12</small></button>
-</div></aside>
-<div class="content">
-<section class="view active" id="view-dashboard">
-  <div class="view-head"><div><h2>🛡 Dashboard</h2><p>Live watchdog status and protected database overview.</p></div><span class="badge" id="dashBadge">WATCHDOG READY</span></div>
-  <div id="setupWarn" class="warnbar hidden">⚠️ Admin ID set nahi hai — abhi sab actions allowed hain (setup mode). Security ke liye Settings me Admin ID daalein.</div>
-  <div class="cards">
-    <div class="card"><span>PROTECTED DBs</span><strong id="cardDb">0</strong></div>
-    <div class="card"><span>WATCHDOG</span><strong id="cardWatch" class="ok">RUNNING</strong></div>
-    <div class="card"><span>CHECK INTERVAL</span><strong id="cardInterval">4s</strong></div>
-    <div class="card"><span>LAST CHECK</span><strong id="cardLast">—</strong></div>
-  </div>
-  <div class="actions"><button class="btn" id="toggleWatch">⏸ Pause watchdog</button><button class="btn ghost" data-go="add">➕ Add database</button><button class="btn ghost" data-go="status">🛡 View status</button></div>
-  <h3 style="font-size:12px;margin:26px 0 10px">RECENT ACTIVITY</h3><div class="logs" id="dashLogs" style="max-height:250px"></div>
-  <p class="notice">Watchdog tab khula hone par hi chal sakta hai. 24/7 monitoring ke liye bot/backend server chahiye. Ye tool apne browser me data store karta hai — koi server upload nahi.</p>
+
+<section class="card" id="add">
+<h2>2 · Database add karein</h2>
+<p class="sub">URL + ID dein. Tool turant current data fetch karke uska snapshot save kar leta hai.</p>
+<label for="dbUrl">FIREBASE DATABASE URL</label>
+<input id="dbUrl" placeholder="https://zx-master-owner-default-rtdb.firebaseio.com" autocomplete="off">
+<label for="dbId">ID</label>
+<input id="dbId" placeholder="DB1" autocomplete="off">
+<label for="dbAuth">AUTH TOKEN (optional)</label>
+<input id="dbAuth" placeholder="Token ya ?auth=..." autocomplete="off">
+<div class="row"><button class="btn" id="testBtn">Test connection</button><button class="btn sec" id="addBtn">Add database</button></div>
+<div class="result" id="addResult">Result yahin aayega.</div>
 </section>
-<section class="view" id="view-add">
-  <div class="view-head"><div><h2>➕ Add Database</h2><p>Nayi Firebase Realtime Database add karein aur uska snapshot banayein.</p></div></div>
-  <form id="addForm" class="form-grid">
-    <div class="field"><label for="addUrl">FIREBASE DATABASE URL</label><input id="addUrl" required placeholder="https://project-default-rtdb.firebaseio.com" autocomplete="off"><div class="hint">.json aur trailing slash automatically remove ho jate hain.</div></div>
-    <div class="field"><label for="addId">DATABASE ID</label><input id="addId" required placeholder="DB1" autocomplete="off"><div class="hint">Short unique ID — jaise DB1, STORE, PLAYER.</div></div>
-    <div class="field"><label for="addAuth">AUTH TOKEN (optional)</label><input id="addAuth" placeholder="?auth=... ya sirf token" autocomplete="off"><div class="hint">Agar Firebase rules locked hain to token daalein. Ye browser me local save hota hai.</div></div>
-    <div class="actions" style="grid-column:1/-1"><button class="btn" type="submit">Connect & snapshot →</button><button class="btn ghost" type="button" id="testConn">Test connection</button></div>
-  </form>
-  <div class="result" id="addResult">Result yahin dikhega.</div>
+
+<section class="card" id="demo">
+<h2>3 · Demo (bina Firebase ke try karein)</h2>
+<p class="sub">Agar Firebase abhi setup na ho to yahan se poora system try kar sakte hain — local demo database ban jayega.</p>
+<div class="row"><button class="btn sec" id="demoAdd">Start demo database</button><button class="btn sec" id="demoTamper">Simulate change</button><button class="btn sec" id="demoCheck">Check & restore</button></div>
+<div class="result" id="demoResult">Demo database abhi nahi banaya gaya.</div>
 </section>
-<section class="view" id="view-update">
-  <div class="view-head"><div><h2>🔄 Update Snapshot</h2><p>Maujuda database ka naya snapshot save karein.</p></div></div>
-  <div class="form-grid">
-    <div class="field"><label for="updateId">DATABASE</label><select id="updateId"></select></div>
-    <div class="field"><label>&nbsp;</label><button class="btn" id="updateBtn" style="width:100%">Fetch & update snapshot</button></div>
-  </div>
-  <div class="result" id="updateResult">Result yahin dikhega.</div>
-  <p class="notice">⚠️ Update ka matlab hai naya "safe" snapshot banana. Agar kisi ne data badala ho aur aap update kar dete hain to wo badla hua data naya normal ban jayega.</p>
+
+<section class="card" id="list">
+<h2>Databases</h2>
+<p class="sub">Saved databases aur unke snapshot status.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>URL</th><th>Keys</th><th>Status</th><th>Action</th></tr></thead><tbody id="dbRows"></tbody></table></div>
+<div class="row"><button class="btn sec" id="refreshList">Refresh list</button></div>
 </section>
-<section class="view" id="view-remove">
-  <div class="view-head"><div><h2>🗑 Remove Database</h2><p>Database ko protection list se hataayein (Firebase data nahi mitta).</p></div></div>
-  <div class="form-grid">
-    <div class="field"><label for="removeId">DATABASE</label><select id="removeId"></select></div>
-    <div class="field"><label>&nbsp;</label><button class="btn danger" id="removeBtn" style="width:100%">Remove from list</button></div>
-  </div>
-  <div class="result" id="removeResult">Result yahin dikhega.</div>
-</section>
-<section class="view" id="view-list">
-  <div class="view-head"><div><h2>📋 Database List</h2><p>Sab protected databases aur unke snapshots.</p></div><span class="badge" id="listCount">0 DB</span></div>
-  <div style="overflow:auto"><table><thead><tr><th>ID</th><th>URL</th><th>Root keys</th><th>Added</th><th>Snapshot</th><th>Action</th></tr></thead><tbody id="dbRows"></tbody></table></div>
-</section>
-<section class="view" id="view-status">
-  <div class="view-head"><div><h2>🛡 Status</h2><p>Watchdog health aur per-database last result.</p></div><span class="badge" id="statusBadge">—</span></div>
-  <div style="overflow:auto"><table><thead><tr><th>ID</th><th>State</th><th>Changes restored</th><th>Last check</th></tr></thead><tbody id="statusRows"></tbody></table></div>
-  <div class="actions"><button class="btn ghost" id="checkNow">▶ Run check now</button></div>
-</section>
-<section class="view" id="view-allow">
-  <div class="view-head"><div><h2>👤 Allow User</h2><p>Kisi user ID ko access dein (admin only).</p></div></div>
-  <div class="form-grid"><div class="field"><label for="allowId">USER ID (numeric)</label><input id="allowId" inputmode="numeric" placeholder="123456789"></div><div class="field"><label>&nbsp;</label><button class="btn" id="allowBtn" style="width:100%">Allow access</button></div></div>
-  <div class="result" id="allowResult">Result yahin dikhega.</div>
-</section>
-<section class="view" id="view-deny">
-  <div class="view-head"><div><h2>🚫 Deny User</h2><p>User ki permission wapas lein (admin only).</p></div></div>
-  <div class="form-grid"><div class="field"><label for="denyId">USER</label><select id="denyId"></select></div><div class="field"><label>&nbsp;</label><button class="btn danger" id="denyBtn" style="width:100%">Deny access</button></div></div>
-  <div class="result" id="denyResult">Result yahin dikhega.</div>
-</section>
-<section class="view" id="view-users">
-  <div class="view-head"><div><h2>👥 User List</h2><p>Permission milne wale users (admin only).</p></div><span class="badge" id="userCount">0 USERS</span></div>
-  <div style="overflow:auto"><table><thead><tr><th>User ID</th><th>Allowed at</th></tr></thead><tbody id="userRows"></tbody></table></div>
-</section>
-<section class="view" id="view-logs">
-  <div class="view-head"><div><h2>📄 Activity Log</h2><p>Sab checks, restores aur actions.</p></div><button class="btn ghost mini" id="clearLogs">Clear log</button></div>
-  <div class="logs" id="fullLogs"></div>
-</section>
-<section class="view" id="view-settings">
-  <div class="view-head"><div><h2>⚙️ Settings</h2><p>Access, watchdog aur local data.</p></div></div>
-  <div class="form-grid">
-    <div class="field"><label for="adminIds">ADMIN ID(s)</label><input id="adminIds" placeholder="7003843171" value=""><div class="hint">Multiple IDs comma se alag karein. Khali chhodne par sab admin mane jayenge.</div></div>
-    <div class="field"><label for="currentId">YOUR USER ID</label><input id="currentId" inputmode="numeric" placeholder="Aapka ID"></div>
-    <div class="field"><label for="interval">WATCHDOG INTERVAL (seconds)</label><input id="interval" type="number" min="1" max="3600" value="4"></div>
-    <div class="field"><label for="refreshLoad">REFRESH SNAPSHOTS ON LOAD</label><select id="refreshLoad"><option value="no">No — keep saved snapshots (recommended)</option><option value="yes">Yes — refresh on page load</option></select></div>
-    <div class="field"><label>LOCAL DATA</label><div class="actions" style="margin-top:0"><button class="btn ghost mini" id="exportData">↓ Export JSON</button><button class="btn ghost mini" id="importBtn">↑ Import JSON</button><input id="importFile" type="file" accept=".json" hidden></div></div>
-    <div class="field"><label for="uiScale">UI SIZE</label><select id="uiScale"><option value="1">Normal</option><option value="1.15">Large (115%)</option><option value="1.3">Extra large (130%)</option></select><div class="hint">Chhota dikhe to yahan se badalein.</div></div>
-    <div class="field"><label>DANGER ZONE</label><button class="btn danger" id="resetData">Reset all local data</button></div>
-  </div>
-  <p class="notice">Data sirf is browser ke localStorage me rehta hai. Telegram bot token yahan store nahi kiya jata — browser me token rakhna unsafe hota hai.</p>
-</section>
-<section class="view" id="view-help">
-  <div class="view-head"><div><h2>❔ Help / Commands</h2><p>Telegram bot commands aur unke web equivalents.</p></div></div>
-  <div class="help-box">
-    <h3>DATABASE MANAGEMENT</h3>
-    <code>/add &lt;firebase_url&gt; &lt;ID&gt;</code> — naya DB + snapshot → <b>➕ Add Database</b><br>
-    <code>/update &lt;ID&gt;</code> — naya snapshot → <b>🔄 Update Snapshot</b><br>
-    <code>/remove &lt;ID&gt;</code> — list se hataana → <b>🗑 Remove Database</b><br>
-    <code>/list</code> — protected DBs → <b>📋 Database List</b><br>
-    <code>/status</code> — watchdog status → <b>🛡 Status</b>
-    <h3>ADMIN MANAGEMENT</h3>
-    <code>/allow &lt;user_id&gt;</code> → <b>👤 Allow User</b><br>
-    <code>/deny &lt;user_id&gt;</code> → <b>🚫 Deny User</b><br>
-    <code>/users</code> → <b>👥 User List</b>
-    <h3>KAISE KAAM KARTA HAI</h3>
-    Har check par tool Firebase se current data laata hai, saved snapshot se compare karta hai, aur jo paths badle hain unhe wapas restore karta hai. <code>device</code> / <code>devices</code> wale paths skip kiye jate hain. Har change activity log me dikhta hai.
-    <h3>SIMKAR YA ADHIKAR</h3>
-    Koi password recovery nahi. Snapshot aur settings browser me hain — clear browser data karne par sab chale jayenge. Isliye <b>Export JSON</b> se backup rakhein.
-  </div>
-</section>
+
+<section class="card" id="watch">
+<h2>Watchdog</h2>
+<p class="sub">Har few second me Firebase check karta hai aur badle hue paths restore karta hai. <b>device</b>/<b>devices</b> paths kabhi nahi badlate.</p>
+<div class="stats">
+<div class="stat"><span>WATCHDOG</span><b id="sWatch" class="good">—</b></div>
+<div class="stat"><span>CHECK INTERVAL</span><b id="sInterval">—</b></div>
+<div class="stat"><span>DATABASES</span><b id="sDb">0</b></div>
+<div class="stat"><span>LAST CHECK</span><b id="sLast">—</b></div>
 </div>
+<label for="interval">INTERVAL (seconds)</label><input id="interval" type="number" min="1" max="3600" value="5">
+<div class="row"><button class="btn" id="toggleWatch">Start watchdog</button><button class="btn sec" id="checkNow">Check now</button></div>
+</section>
+
+<section class="card" id="users">
+<h2>Users</h2>
+<p class="sub">Access list. Ye website khuli hai — yahan sab features sabke liye available hain.</p>
+<label for="allowId">ALLOW USER ID</label>
+<div class="row"><input id="allowId" inputmode="numeric" placeholder="123456789" style="flex:1 1 180px"><button class="btn sec" id="allowBtn" style="width:auto">Allow</button></div>
+<div id="userArea" style="margin-top:16px"></div>
+</section>
+
+<section class="card" id="logs">
+<h2>Activity log</h2>
+<div class="row" style="margin-top:0;margin-bottom:12px"><button class="btn sec" id="clearLogs">Clear log</button></div>
+<div class="logs" id="logBox"></div>
+</section>
+
+<section class="card" id="settings">
+<h2>Settings & backup</h2>
+<label for="uiSize">TEXT SIZE</label>
+<select id="uiSize"><option value="16">Normal</option><option value="18">Large</option><option value="20">Extra large</option></select>
+<p class="hint">Pull-down se size badlein — purana zoom wala system hata diya gaya hai, ab overflow nahi hoga.</p>
+<label for="authDefault">DEFAULT AUTH TOKEN (optional)</label>
+<input id="authDefault" placeholder="Naye databases ke liye default token">
+<div class="row"><button class="btn sec" id="exportBtn">Export backup</button><button class="btn sec" id="importBtn">Import backup</button><button class="btn bad" id="resetBtn">Reset everything</button><input id="importFile" type="file" accept=".json" hidden></div>
+<p class="hint">Data sirf is browser ke localStorage me rehta hai. Browser data clear karne se sab chala jayega — backup rakhein.</p>
+</section>
+
+<section class="card" id="help">
+<h2>Help / commands</h2>
+<div class="help">
+<code>/add &lt;url&gt; &lt;ID&gt;</code> → Add database<br>
+<code>/update &lt;ID&gt;</code> → Snapshot refresh<br>
+<code>/remove &lt;ID&gt;</code> → Database hataayein<br>
+<code>/list</code> → Databases<br>
+<code>/status</code> → Watchdog<br>
+<code>/allow /deny /users</code> → User list<br><br>
+Kam karna: har check par current data snapshot se compare hota hai. Jo paths badle hain, unhe wapas Firebase par likha jata hai. <code>device</code> aur <code>devices</code> paths skip hote hain.
 </div>
-<footer><span>FIREBASE GUARD · by shadow_developer © 2026</span><span>LOCAL-FIRST · NO UPLOADS · REST API</span></footer>
+</section>
+<footer>Firebase Guard · by shadow_developer © 2026 · local-first, no uploads</footer>
 </main>
-<div class="toast hidden" id="toast" role="status"></div>
+<div class="toast hidden" id="toast"></div>
 <script>
 'use strict';
-const $=id=>document.getElementById(id);
-const KEY='firebase_guard_web_v1';
-const DEFAULT={databases:{},users:{},settings:{adminIds:'',currentId:'',interval:4,refreshLoad:'no',uiScale:'1'}};
-const clone=o=>JSON.parse(JSON.stringify(o));
-let data=loadData(),logs=[],timer=null,busyWatch=false,lastCheck='—',statusMap={};
-function loadData(){try{const raw=localStorage.getItem(KEY);if(!raw)return clone(DEFAULT);const p=JSON.parse(raw);return{databases:p.databases&&typeof p.databases==='object'?p.databases:{},users:p.users&&typeof p.users==='object'?p.users:{},settings:{...DEFAULT.settings,...(p.settings||{})}}}catch(e){return clone(DEFAULT)}}
-function saveData(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('Storage full — backup karlein','error')}}
+const $=id=>document.getElementById(id),KEY='fg_simple_v1',DEMO='demo://local-demo';
+const DEF={databases:{},users:{},settings:{interval:5,watchdog:false,uiSize:16,authDefault:''}};
+const cp=o=>JSON.parse(JSON.stringify(o));
+let data=load(),logs=[],timer=null,busy=false,lastCheck='—',state={};
+function load(){try{const p=JSON.parse(localStorage.getItem(KEY)||'null');return p?{databases:p.databases||{},users:p.users||{},settings:{...DEF.settings,...(p.settings||{})}}:cp(DEF)}catch(e){return cp(DEF)}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('Storage full — backup lo','err')}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-let toastTimer=null;
-function toast(text,kind=''){const t=$('toast');t.textContent=text;t.className='toast '+kind;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),3200)}
-function log(text,kind=''){logs.unshift({time:new Date().toLocaleTimeString('en-GB'),text,kind});if(logs.length>200)logs.pop();renderLogs()}
-function renderLogs(){const html=logs.map(l=>'<div class="log '+l.kind+'"><time>'+esc(l.time)+'</time><span>'+esc(l.text)+'</span></div>').join('');$('fullLogs').innerHTML=html||'<div class="log">Abhi koi activity nahi.</div>';$('dashLogs').innerHTML=logs.slice(0,8).map(l=>'<div class="log '+l.kind+'"><time>'+esc(l.time)+'</time><span>'+esc(l.text)+'</span></div>').join('')||'<div class="log">Abhi koi activity nahi.</div>'}
-function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+name).classList.add('active');document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.go===name||(!a.dataset.go&&name==='dashboard')));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('#menu button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
-document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();showView(a.dataset.go)});
-function adminIds(){return String(data.settings.adminIds||'').split(',').map(x=>x.trim()).filter(Boolean)}
-function isAdmin(){const ids=adminIds();return !ids.length||ids.includes(String(data.settings.currentId||''))}
-function isAllowed(){return isAdmin()||!!data.users[String(data.settings.currentId||'')]}
-function requireAccess(adminOnly=false){if(!isAllowed()||adminOnly&&!isAdmin()){toast('⛔ Permission nahi. Admin se contact karein.','error');log('⛔ Blocked: insufficient permission','error');return false}return true}
-function normalizeUrl(raw){let s=String(raw||'').trim();s=s.split(/[?#]/)[0].replace(/\s+/g,'');s=s.replace(/\/+$/,'');if(/\.json$/i.test(s))s=s.replace(/\.json$/i,'');s=s.replace(/\/+$/,'');if(!/^https?:\/\//i.test(s))s='https://'+s;let u;try{u=new URL(s)}catch(e){throw Error('Valid Firebase URL daalein.')}const h=u.host.toLowerCase();if(!(h.endsWith('.firebaseio.com')||h.endsWith('.firebasedatabase.app')))throw Error('Sirf Firebase Realtime Database URL chalega. Jaise: https://project-default-rtdb.firebaseio.com');return u.origin+(u.pathname==='/'?'':u.pathname.replace(/\/+$/,''))}
-function cleanAuth(raw){const v=String(raw||'').trim();if(!v)return'';if(v.startsWith('?auth='))return v.slice(6);if(v.includes('auth='))return v.split('auth=').pop().split('&')[0];return v}
-function httpError(r){if(r.status===401||r.status===403)return'Permission denied ('+r.status+') — Firebase rules read/write block kar rahe hain. Rules me .read/.write allow karein ya auth token daalein.';if(r.status===404)return'Database nahi mila (404) — URL galat ya database delete ho gaya.';if(r.status===400)return'Bad request (400) — URL/path check karein.';return'HTTP '+r.status+' error'}
-
-async function firebaseGet(url,auth){const suffix=auth?'?auth='+encodeURIComponent(auth):'';let r;try{r=await fetch(url+'/.json'+suffix,{cache:'no-store'})}catch(e){throw Error('Network/CORS error — internet aur Firebase URL check karein. ('+e.message+')')}if(!r.ok)throw Error(httpError(r));return await r.json()}
-async function firebasePut(url,path,value,auth){const enc=path.split('/').filter(Boolean).map(p=>encodeURIComponent(p)).join('/');const endpoint=url+(enc?'/'+enc:'')+'.json'+(auth?'?auth='+encodeURIComponent(auth):'');try{const r=await fetch(endpoint,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)});if(!r.ok){log('Restore failed '+path+': '+httpError(r),'error');return false}return true}catch(e){log('Restore failed '+path+': '+e.message,'error');return false}}
-function isObj(v){return v!==null&&typeof v==='object'&&!Array.isArray(v)}
-function stable(v){if(Array.isArray(v))return'['+v.map(stable).join(',')+']';if(isObj(v))return'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}';return JSON.stringify(v)}
-function equal(a,b){try{return stable(a)===stable(b)}catch(e){return a===b}}
-function isDevicePath(p){return p.split('/').filter(Boolean).some(x=>['device','devices'].includes(x.toLowerCase()))}
-async function restoreTree(current,snapshot,path,changes,url,auth){if(!isObj(snapshot)){if(!equal(current,snapshot)&&await firebasePut(url,path,snapshot,auth))changes.push(path||'/');return}const cur=isObj(current)?current:{};for(const key of Object.keys(snapshot)){const child=path?path+'/'+key:key;if(isDevicePath(child))continue;const oldV=snapshot[key],newV=cur[key];if(equal(newV,oldV))continue;if(isObj(newV)&&isObj(oldV))await restoreTree(newV,oldV,child,changes,url,auth);else if(await firebasePut(url,child,oldV,auth))changes.push(child)}}
-function renderSelects(){for(const id of ['updateId','removeId']){const el=$(id),prev=el.value;el.innerHTML=Object.entries(data.databases).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(k)+' — '+esc(v.url)+'</option>').join('')||'<option value="">No database added</option>';if([...el.options].some(o=>o.value===prev))el.value=prev}
-  const deny=$('denyId'),p=deny.value;deny.innerHTML=Object.keys(data.users).map(u=>'<option value="'+esc(u)+'">'+esc(u)+'</option>').join('')||'<option value="">No allowed user</option>';if([...deny.options].some(o=>o.value===p))deny.value=p}
-function renderTables(){const dbs=Object.entries(data.databases);$('dbRows').innerHTML=dbs.map(([id,v])=>{const s=v.snapshot||{},st=statusMap[id];return'<tr><td><b>'+esc(id)+'</b></td><td class="mono">'+esc(v.url)+'</td><td>'+(isObj(s)?Object.keys(s).length:1)+'</td><td>'+esc(String(v.added_at||'').slice(0,10))+'</td><td>'+(st?.state==='error'?'<span class="pill r">ERROR</span>':st?.changes?'<span class="pill y">'+st.changes+' restored</span>':'<span class="pill g">OK</span>')+'</td><td><div class="row-btns"><button class="mini" data-inspect="'+esc(id)+'">View</button></div></td></tr>'}).join('')||'<tr><td colspan="6">📭 Abhi koi database nahi.</td></tr>';
-  $('listCount').textContent=dbs.length+' DB';$('cardDb').textContent=dbs.length;
-  const users=Object.entries(data.users);$('userRows').innerHTML=users.map(([id,v])=>'<tr><td class="mono">'+esc(id)+'</td><td>'+esc(String(v.allowed_at||'').slice(0,10))+'</td></tr>').join('')||'<tr><td colspan="2">📭 Koi allowed user nahi.</td></tr>';$('userCount').textContent=users.length+' USERS';
-  document.querySelectorAll('[data-inspect]').forEach(b=>b.onclick=()=>{$('addResult').textContent=JSON.stringify(data.databases[b.dataset.inspect]?.snapshot||{},null,2).slice(0,4000);showView('add')})}
-function renderStatus(){const entries=Object.entries(data.databases);$('statusRows').innerHTML=entries.map(([id])=>{const s=statusMap[id]||{state:'idle'};return'<tr><td><b>'+esc(id)+'</b></td><td>'+(s.state==='error'?'<span class="pill r">ERROR</span>':s.state==='ok'?'<span class="pill g">OK</span>':'<span class="pill y">IDLE</span>')+'</td><td>'+(s.changes||0)+'</td><td>'+esc(s.time||'—')+'</td></tr>'}).join('')||'<tr><td colspan="4">📭 Koi database nahi.</td></tr>';$('statusBadge').textContent=lastCheck}
-function renderAll(){renderSelects();renderTables();renderStatus();renderLogs();$('cardWatch').textContent=data.settings.watchdog?'RUNNING':'PAUSED';$('cardWatch').className=data.settings.watchdog?'ok':'bad';$('cardInterval').textContent=(data.settings.interval||4)+'s';$('cardLast').textContent=lastCheck;$('dashBadge').textContent=data.settings.watchdog?'WATCHDOG RUNNING':'WATCHDOG PAUSED';$('toggleWatch').textContent=data.settings.watchdog?'⏸ Pause watchdog':'▶ Start watchdog';$('setupWarn').classList.toggle('hidden',adminIds().length>0)}
-function setResult(id,msg,kind=''){const el=$(id);el.textContent=msg;el.className='result '+kind}
-async function addFlow(){if(!requireAccess()){setResult('addResult','⛔ Permission nahi. Admin se contact karein.','err');return}let url,id,auth;try{url=normalizeUrl($('addUrl').value);auth=cleanAuth($('addAuth').value);id=$('addId').value.trim()}catch(e){setResult('addResult','❌ '+e.message,'err');return}if(!id){setResult('addResult','❌ ID likhein.','err');return}if(data.databases[id]){setResult('addResult','⚠️ Ye ID pehle se hai.','err');return}setResult('addResult','Connecting…');try{const snap=await firebaseGet(url,auth);if(!isObj(snap))throw Error('Firebase root data JSON object hona chahiye.');data.databases[id]={url,auth,added_at:new Date().toISOString(),snapshot:snap};saveData();renderAll();setResult('addResult','✅ DB surakshit! ID: '+id+' · Root keys: '+Object.keys(snap).length,'ok');log('✅ Added '+id+' ('+Object.keys(snap).length+' keys)','ok');$('addUrl').value='';$('addId').value=''}catch(e){setResult('addResult','❌ Connection failed: '+e.message,'err');log('Add failed: '+e.message,'error')}}
-async function updateFlow(){if(!requireAccess()){setResult('updateResult','⛔ Permission nahi. Admin se contact karein.','err');return}const id=$('updateId').value,item=data.databases[id];if(!item){setResult('updateResult','❌ Pehle database add karein.','err');return}setResult('updateResult','Fetching snapshot…');try{const snap=await firebaseGet(item.url,item.auth);if(!isObj(snap))throw Error('Root data object nahi hai.');item.snapshot=snap;item.updated_at=new Date().toISOString();saveData();renderAll();setResult('updateResult','✅ '+id+' snapshot update ho gaya.','ok');log('🔄 Snapshot updated: '+id,'ok')}catch(e){setResult('updateResult','❌ '+e.message,'err');log('Update failed: '+e.message,'error')}}
-function removeFlow(){if(!requireAccess()){setResult('removeResult','⛔ Permission nahi. Admin se contact karein.','err');return}const id=$('removeId').value;if(!data.databases[id]){setResult('removeResult','❌ ID nahi mila.','err');return}delete data.databases[id];delete statusMap[id];saveData();renderAll();setResult('removeResult','🗑️ '+id+' list se hata diya gaya.','ok');log('🗑 Removed '+id,'warn')}
-function allowFlow(){if(!requireAccess(true)){setResult('allowResult','⛔ Sirf admin ye kar sakta hai.','err');return}const id=$('allowId').value.trim();if(!/^\d+$/.test(id)){setResult('allowResult','❌ Numeric user ID likhein.','err');return}if(adminIds().includes(id)){setResult('allowResult','ℹ️ Ye user pehle se admin hai.','ok');return}data.users[id]={allowed_at:new Date().toISOString()};saveData();renderAll();setResult('allowResult','✅ '+id+' ko permission mil gayi.','ok');log('👤 Allowed '+id,'ok');$('allowId').value=''}
-function denyFlow(){if(!requireAccess(true)){setResult('denyResult','⛔ Sirf admin ye kar sakta hai.','err');return}const id=$('denyId').value;if(!data.users[id]){setResult('denyResult','❌ Is user ke paas permission nahi thi.','err');return}delete data.users[id];saveData();renderAll();setResult('denyResult','🚫 Permission wapas le li gayi.','ok');log('🚫 Denied '+id,'warn')}
-$('addForm').onsubmit=e=>{e.preventDefault();addFlow()};
-$('testConn').onclick=async()=>{if(!requireAccess())return;try{const u=normalizeUrl($('addUrl').value),a=cleanAuth($('addAuth').value);setResult('addResult','Testing '+u+' …');const snap=await firebaseGet(u,a);if(!isObj(snap))throw Error('Root data JSON object nahi hai.');setResult('addResult','✅ Connected: '+u+'\nRoot keys: '+Object.keys(snap).length+'\nKeys: '+Object.keys(snap).slice(0,12).join(', '),'ok');log('🔌 Connection OK: '+u,'ok')}catch(e){setResult('addResult','❌ '+e.message+'\nURL tried: '+$('addUrl').value,'err');log('Connection test failed: '+e.message,'error')}};$('updateBtn').onclick=updateFlow;$('removeBtn').onclick=removeFlow;$('allowBtn').onclick=allowFlow;$('denyBtn').onclick=denyFlow;
-$('toggleWatch').onclick=()=>{if(!requireAccess())return;data.settings.watchdog=!data.settings.watchdog;saveData();restartTimer();renderAll();log(data.settings.watchdog?'▶ Watchdog started':'⏸ Watchdog paused','warn');toast(data.settings.watchdog?'Watchdog running':'Watchdog paused')};
-$('checkNow').onclick=()=>{if(!requireAccess())return;runCheck(true)};
-async function runCheck(manual=false){if(busyWatch||!isAllowed()||!data.settings.watchdog&&!manual)return;busyWatch=true;const entries=Object.entries(data.databases);for(const [id,item] of entries){try{const current=await firebaseGet(item.url,item.auth),changes=[];await restoreTree(current,item.snapshot||{},'',changes,item.url,item.auth);statusMap[id]={state:'ok',changes:changes.length,time:new Date().toLocaleTimeString('en-GB')};if(changes.length){log('🚨 '+id+': '+changes.length+' change(s) restore kiye gaye — '+changes.slice(0,6).join(', '),'warn');toast('🚨 '+id+' restored ('+changes.length+')')}else if(manual)log('✓ '+id+': koi change nahi','ok')}catch(e){statusMap[id]={state:'error',changes:0,time:new Date().toLocaleTimeString('en-GB')};log('⚠️ '+id+': '+e.message,'error')}}lastCheck=new Date().toLocaleTimeString('en-GB');busyWatch=false;renderAll()}
-function restartTimer(){clearInterval(timer);const sec=Math.max(1,Math.min(3600,Number(data.settings.interval)||4));timer=setInterval(()=>runCheck(false),sec*1000)}
-$('adminIds').value=data.settings.adminIds;$('currentId').value=data.settings.currentId;$('interval').value=data.settings.interval;$('refreshLoad').value=data.settings.refreshLoad;$('uiScale').value=data.settings.uiScale||'1';document.body.style.zoom=data.settings.uiScale||'1';
-['adminIds','currentId','interval','refreshLoad','uiScale'].forEach(id=>$(id).onchange=()=>{data.settings[id]=id==='interval'?Math.max(1,Number($(id).value)||4):$(id).value;saveData();if(id==='uiScale')document.body.style.zoom=data.settings.uiScale||'1';renderAll();log('⚙️ Settings updated','warn')});
-$('clearLogs').onclick=()=>{logs=[];renderLogs();toast('Log clear ho gaya')};
-$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='firebase-guard-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Backup download ho gaya')};
+let tt;function toast(x,k=''){const t=$('toast');t.textContent=x;t.className='toast '+k;clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hidden'),3000)}
+function log(x,k=''){logs.unshift({t:new Date().toLocaleTimeString('en-GB'),x,k});if(logs.length>150)logs.pop();renderLogs()}
+function renderLogs(){$('logBox').innerHTML=logs.map(l=>'<div class="log '+l.k+'"><time>'+esc(l.t)+'</time><span>'+esc(l.x)+'</span></div>').join('')||'<div class="log">Abhi koi activity nahi.</div>'}
+function go(id){const el=$(id);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('active',b.dataset.go===id))}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function norm(raw){let s=String(raw||'').trim().split(/[?#]/)[0].replace(/\s+/g,'').replace(/\/+$/,'');if(/\.json$/i.test(s))s=s.replace(/\.json$/i,'');s=s.replace(/\/+$/,'');if(!/^https?:\/\//i.test(s))s='https://'+s;let u;try{u=new URL(s)}catch(e){throw Error('Valid Firebase URL daalein.')}const h=u.host.toLowerCase();if(!(h.endsWith('.firebaseio.com')||h.endsWith('.firebasedatabase.app')))throw Error('Sirf Firebase Realtime Database URL chalega. Example: https://project-default-rtdb.firebaseio.com');return u.origin+(u.pathname==='/'?'':u.pathname.replace(/\/+$/,''))}
+function auth(v){v=String(v||'').trim();if(!v)return'';if(v.startsWith('?auth='))return v.slice(6);if(v.includes('auth='))return v.split('auth=').pop().split('&')[0];return v}
+function httpErr(r){if(r.status===401||r.status===403)return'Permission denied ('+r.status+') — Firebase rules read/write block kar rahe hain. upar "Access setup" me rules publish karein ya auth token daalein.';if(r.status===404)return'Database nahi mila (404) — URL check karein.';return'HTTP '+r.status}
+function demoGet(){try{return JSON.parse(localStorage.getItem(DEMO)||'{}')}catch(e){return{}}}
+function demoSet(o){localStorage.setItem(DEMO,JSON.stringify(o))}
+async function get(url,tk){if(url===DEMO)return demoGet();let r;try{r=await fetch(url+'/.json'+(tk?'?auth='+encodeURIComponent(tk):''),{cache:'no-store'})}catch(e){throw Error('Network/CORS error — internet check karein. ('+e.message+')')}if(!r.ok)throw Error(httpErr(r));return r.json()}
+async function put(url,path,val,tk){if(url===DEMO){let o=demoGet(),n=o;const ps=path.split('/').filter(Boolean);for(const k of ps.slice(0,-1)){n[k]=n[k]||{};n=n[k]}n[ps[ps.length-1]]=val;demoSet(o);return true}
+const enc=path.split('/').filter(Boolean).map(encodeURIComponent).join('/');const ep=url+(enc?'/'+enc:'')+'.json'+(tk?'?auth='+encodeURIComponent(tk):'');try{const r=await fetch(ep,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(val)});if(!r.ok){log('Restore fail '+path+': '+httpErr(r),'error');return false}return true}catch(e){log('Restore fail '+path+': '+e.message,'error');return false}}
+function obj(v){return v!==null&&typeof v==='object'&&!Array.isArray(v)}
+function stable(v){if(Array.isArray(v))return'['+v.map(stable).join(',')+']';if(obj(v))return'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}';return JSON.stringify(v)}
+function eq(a,b){try{return stable(a)===stable(b)}catch(e){return a===b}}
+function device(p){return p.split('/').filter(Boolean).some(x=>['device','devices'].includes(x.toLowerCase()))}
+async function restore(cur,snap,path,changes,url,tk){if(!obj(snap)){if(!eq(cur,snap)&&await put(url,path,snap,tk))changes.push(path||'/');return}const c=obj(cur)?cur:{};for(const k of Object.keys(snap)){const p=path?path+'/'+k:k;if(device(p))continue;const o=snap[k],n=c[k];if(eq(n,o))continue;if(obj(n)&&obj(o))await restore(n,o,p,changes,url,tk);else if(await put(url,p,o,tk))changes.push(p)}}
+function result(id,msg,k=''){const e=$(id);e.textContent=msg;e.className='result '+k}
+function render(){renderDb();renderUsers();renderStats();renderLogs()}
+function renderDb(){const es=Object.entries(data.databases);$('dbRows').innerHTML=es.map(([id,v])=>{const st=state[id];return'<tr><td><b>'+esc(id)+'</b></td><td>'+esc(v.url)+'</td><td>'+(obj(v.snapshot)?Object.keys(v.snapshot).length:1)+'</td><td>'+(st?.e?'<span class="pill r">ERROR</span>':st?.c?'<span class="pill y">'+st.c+' restored</span>':'<span class="pill g">OK</span>')+'</td><td><div class="row" style="margin:0"><button class="mini" data-up="'+esc(id)+'">Update</button><button class="mini" data-del="'+esc(id)+'">Remove</button></div></td></tr>'}).join('')||'<tr><td colspan="5">Abhi koi database nahi. Upar add karein ya demo try karein.</td></tr>';
+document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>updateDb(b.dataset.up));document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>removeDb(b.dataset.del))}
+function renderUsers(){const es=Object.entries(data.users);$('userArea').innerHTML=es.length?'<table><thead><tr><th>User ID</th><th>Allowed</th><th></th></tr></thead><tbody>'+es.map(([id,v])=>'<tr><td>'+esc(id)+'</td><td>'+esc(String(v.allowed_at||'').slice(0,10))+'</td><td><button class="mini" data-deny="'+esc(id)+'">Deny</button></td></tr>').join('')+'</tbody></table>':'<p class="hint">Koi user allowed nahi.</p>';document.querySelectorAll('[data-deny]').forEach(b=>b.onclick=()=>{delete data.users[b.dataset.deny];save();render();toast('Access wapas le liya')})}
+function renderStats(){$('sWatch').textContent=data.settings.watchdog?'RUNNING':'STOPPED';$('sWatch').className=data.settings.watchdog?'good':'bad';$('sInterval').textContent=data.settings.interval+'s';$('sDb').textContent=Object.keys(data.databases).length;$('sLast').textContent=lastCheck;$('toggleWatch').textContent=data.settings.watchdog?'Stop watchdog':'Start watchdog';$('interval').value=data.settings.interval;$('uiSize').value=data.settings.uiSize;$('authDefault').value=data.settings.authDefault;document.documentElement.style.setProperty('--font',data.settings.uiSize+'px')}
+async function testConn(){try{const u=norm($('dbUrl').value),t=auth($('dbAuth').value||data.settings.authDefault);result('addResult','Testing '+u+' …');const s=await get(u,t);if(!obj(s))throw Error('Root data JSON object nahi hai.');result('addResult','✅ Connected! Root keys: '+Object.keys(s).length+'\n'+Object.keys(s).slice(0,15).join(', '),'ok');log('Connected: '+u,'ok')}catch(e){result('addResult','❌ '+e.message,'err');log('Connection fail: '+e.message,'error');if(/Permission denied/.test(e.message))go('setup')}}
+async function addDb(){try{const u=norm($('dbUrl').value),t=auth($('dbAuth').value||data.settings.authDefault),id=$('dbId').value.trim();if(!id)throw Error('ID likhein.');if(data.databases[id])throw Error('Ye ID pehle se hai.');result('addResult','Fetching snapshot…');const s=await get(u,t);if(!obj(s))throw Error('Root data JSON object nahi hai.');data.databases[id]={url:u,auth:t,added_at:new Date().toISOString(),snapshot:s};save();render();result('addResult','✅ '+id+' add ho gaya! Root keys: '+Object.keys(s).length,'ok');log('Added '+id,'ok');$('dbId').value=''}catch(e){result('addResult','❌ '+e.message,'err');log('Add fail: '+e.message,'error');if(/Permission denied/.test(e.message))go('setup')}}
+async function updateDb(id){const v=data.databases[id];if(!v)return;try{const s=await get(v.url,v.auth);if(!obj(s))throw Error('Root object nahi.');v.snapshot=s;v.updated_at=new Date().toISOString();save();render();toast(id+' snapshot updated');log('Snapshot updated: '+id,'ok')}catch(e){toast(e.message,'err');log('Update fail '+id+': '+e.message,'error')}}
+function removeDb(id){if(!confirm(id+' ko list se hatayein?'))return;delete data.databases[id];delete state[id];save();render();toast(id+' hata diya gaya')}
+async function check(){if(busy||!Object.keys(data.databases).length)return;busy=true;for(const [id,v] of Object.entries(data.databases)){try{const cur=await get(v.url,v.auth),ch=[];await restore(cur,v.snapshot||{},'',ch,v.url,v.auth);state[id]={c:ch.length,e:false};if(ch.length){log('🚨 '+id+': '+ch.length+' paths restore kiye — '+ch.slice(0,6).join(', '),'warn');toast('🚨 '+id+' restored ('+ch.length+')')}else log('✓ '+id+': sab theek','ok')}catch(e){state[id]={c:0,e:true};log('⚠️ '+id+': '+e.message,'error')}}lastCheck=new Date().toLocaleTimeString('en-GB');busy=false;render()}
+function restart(){clearInterval(timer);const sec=Math.max(1,Math.min(3600,Number(data.settings.interval)||5));if(data.settings.watchdog)timer=setInterval(check,sec*1000)}
+$('testBtn').onclick=testConn;$('addBtn').onclick=addDb;$('checkNow').onclick=check;
+$('toggleWatch').onclick=()=>{data.settings.watchdog=!data.settings.watchdog;save();restart();render();log(data.settings.watchdog?'Watchdog start':'Watchdog stop','warn')};
+$('interval').onchange=()=>{data.settings.interval=Math.max(1,Number($('interval').value)||5);save();restart();render()};
+$('uiSize').onchange=()=>{data.settings.uiSize=Number($('uiSize').value);save();render()};
+$('authDefault').onchange=()=>{data.settings.authDefault=$('authDefault').value.trim();save()};
+$('copyRules').onclick=async()=>{try{await navigator.clipboard.writeText($('rules').textContent);toast('Rules copy ho gaye')}catch{const r=document.createRange();r.selectNodeContents($('rules'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Select ho gaya — Ctrl+C dabayein')}};
+$('openConsole').onclick=()=>window.open('https://console.firebase.google.com/','_blank','noopener');
+$('demoAdd').onclick=()=>{if(!data.databases.DEMO){demoSet({users:{u1:{name:'A'}},counter:1,devices:{d1:{x:1}}});data.databases.DEMO={url:DEMO,auth:'',added_at:new Date().toISOString(),snapshot:demoGet()};save();render()}result('demoResult','✅ Demo database DEMO ban gaya. Ab "Simulate change" dabayein.','ok');log('Demo database ready','ok')};
+$('demoTamper').onclick=()=>{const o=demoGet();o.users=o.users||{};o.users.u1={name:'HACKED'};o.counter=(o.counter||0)+1;o.devices=o.devices||{d1:{x:1}};o.devices.d1.x=999;demoSet(o);result('demoResult','Change kiya gaya: users/u1/name = HACKED, counter = '+o.counter+', devices skip hoga. Ab "Check & restore" dabayein.','ok')};
+$('demoCheck').onclick=async()=>{if(!data.databases.DEMO){result('demoResult','❌ Pehle "Start demo database" dabayein.','err');return}await check();const s=state.DEMO||{};result('demoResult','✓ Demo check complete. Restored: '+(s.c||0)+' path(s). Device path unchanged: '+(demoGet().devices?.d1?.x===999?'yes':'no'),'ok')};
+$('allowBtn').onclick=()=>{const id=$('allowId').value.trim();if(!/^\d+$/.test(id)){toast('Numeric ID likhein','err');return}data.users[id]={allowed_at:new Date().toISOString()};save();render();$('allowId').value='';toast('Allowed '+id)};
+$('clearLogs').onclick=()=>{logs=[];renderLogs()};
+$('exportBtn').onclick=()=>{const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='firebase-guard-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
 $('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const p=JSON.parse(await f.text());if(!p||typeof p!=='object')throw Error('Invalid file');data={databases:p.databases||{},users:p.users||{},settings:{...DEFAULT.settings,...(p.settings||{})}};saveData();$('adminIds').value=data.settings.adminIds;$('currentId').value=data.settings.currentId;$('interval').value=data.settings.interval;$('refreshLoad').value=data.settings.refreshLoad;$('uiScale').value=data.settings.uiScale||'1';document.body.style.zoom=data.settings.uiScale||'1';restartTimer();renderAll();log('📥 Data import hua','ok');toast('Data import ho gaya')}catch(err){toast('Import failed: '+err.message,'error')}e.target.value=''};
-$('resetData').onclick=()=>{if(!confirm('Sab local data delete karein? Ye wapas nahi aayega.'))return;data=clone(DEFAULT);saveData();statusMap={};logs=[];['adminIds','currentId','interval','refreshLoad','uiScale'].forEach(id=>$(id).value=data.settings[id]);document.body.style.zoom=data.settings.uiScale||'1';restartTimer();renderAll();log('♻️ Data reset','warn')};
-async function init(){renderAll();if(data.settings.refreshLoad==='yes'&&isAllowed()){for(const [id,item] of Object.entries(data.databases)){try{const s=await firebaseGet(item.url,item.auth);if(isObj(s)){item.snapshot=s;saveData()}}catch(e){log('Startup refresh failed '+id+': '+e.message,'error')}}}restartTimer();if(data.settings.watchdog)log('🛡 Watchdog ready — har '+(data.settings.interval||4)+'s me check','ok')}
-init();
+$('importFile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const p=JSON.parse(await f.text());data={databases:p.databases||{},users:p.users||{},settings:{...DEF.settings,...(p.settings||{})}};save();restart();render();toast('Backup import ho gaya')}catch(x){toast('Import fail','err')}e.target.value=''};
+$('resetBtn').onclick=()=>{if(!confirm('Sab data delete karein?'))return;data=cp(DEF);save();restart();render();toast('Reset ho gaya')};
+$('refreshList').onclick=renderDb;
+render();restart();if(data.settings.watchdog)log('Watchdog ready — har '+data.settings.interval+'s me check','ok');
 </script>
 </body>
 </html>
